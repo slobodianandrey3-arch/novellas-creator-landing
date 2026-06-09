@@ -351,6 +351,31 @@ button{font-family:inherit; cursor:pointer}
 @keyframes fade{from{opacity:0}} @keyframes pop{from{opacity:0; transform:translateY(16px) scale(.96)}}
 
 /* ════════════════════════════════════════════
+   ЮРИДИЧЕСКИЕ СТРАНИЦЫ (оферта / политика)
+   ════════════════════════════════════════════ */
+.legal{max-width:840px; margin:0 auto; padding:clamp(40px,6vh,72px) var(--pad) 90px}
+.legal__top{display:flex; align-items:center; gap:12px; margin-bottom:clamp(32px,5vw,52px)}
+.legal__top .nav__mark{width:40px; height:40px}
+.legal__brand{font-family:var(--font-display); font-size:18px}
+.legal__brand span{color:var(--amber)}
+.legal__back{margin-left:auto; font-size:14px; color:var(--text-dim); display:inline-flex; align-items:center; gap:7px; padding:9px 16px; border:1px solid var(--line); border-radius:var(--r-pill); transition:color .25s, border-color .25s, transform .25s var(--ease)}
+.legal__back:hover{color:var(--amber); border-color:oklch(0.8 0.12 68/.5); transform:translateY(-1px)}
+.legal h1{font-family:var(--font-display); font-weight:400; font-size:clamp(26px,4.4vw,42px); line-height:1.14; letter-spacing:-.01em; margin:0 0 16px}
+.legal__meta{color:var(--text-mute); font-size:13.5px; margin:0 0 6px}
+.legal__intro{color:var(--text); font-size:16.5px; line-height:1.7; margin:22px 0 8px}
+.legal h2{font-family:var(--font-display); font-weight:400; font-size:clamp(20px,2.6vw,27px); margin:46px 0 16px; padding-top:8px; line-height:1.2}
+.legal h3{font-size:17px; font-weight:600; color:var(--text); margin:28px 0 10px}
+.legal p{color:var(--text-dim); font-size:15.5px; line-height:1.72; margin:0 0 14px}
+.legal ul{margin:0 0 16px; padding-left:4px; list-style:none; display:grid; gap:9px}
+.legal li{position:relative; padding-left:24px; color:var(--text-dim); font-size:15.5px; line-height:1.66}
+.legal li::before{content:""; position:absolute; left:4px; top:10px; width:6px; height:6px; border-radius:50%; background:oklch(0.8 0.12 68/.7)}
+.legal a{color:var(--amber); word-break:break-word}
+.legal__req{margin-top:10px; padding:20px 22px; border:1px solid var(--line-soft); border-radius:var(--r); background:oklch(0.19 0.02 40/.5); display:grid; gap:5px}
+.legal__req p{margin:0; font-size:14px; line-height:1.5}
+.legal__req b{color:var(--text-dim); font-weight:600}
+.legal__divider{height:1px; background:var(--line-soft); border:none; margin:40px 0}
+
+/* ════════════════════════════════════════════
    REVEAL
    ════════════════════════════════════════════ */
 .reveal{opacity:0; transform:translateY(26px); transition:opacity .8s var(--ease-2), transform .8s var(--ease-2); transition-delay:var(--d,0ms)}
