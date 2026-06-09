@@ -6,52 +6,71 @@
   const $  = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine = matchMedia('(pointer: fine)').matches;
 
-  /* ───────── КАСТОМНЫЙ КУРСОР (уголёк) ───────── */
-  if (fine && !reduced) {
-    const dot = $('#cur-dot'), ring = $('#cur-ring'), glow = $('#cur-glow');
-    const label = document.createElement('span');
-    label.className = 'cursor__label';
-    ring.appendChild(label);
-    document.body.classList.add('has-cursor');
+  /* ───────── VN-ВХОД (Рина встречает) ───────── */
+  const intro = $('#intro');
+  const hasHash = location.hash && location.hash.length > 1;   // зашли на якорь → не блокируем VN-входом
+  if (intro && !hasHash) {
+    const vn      = $('#vn');
+    const textEl  = $('#vn-text');
+    const textP   = textEl.parentElement;          // .vn__text
+    const nextBtn = $('#vn-next');
+    const skipBtn = $('#vn-skip');
+    const hint    = $('#vn-hint');
 
-    let mx = innerWidth / 2, my = innerHeight / 2;          // мышь
-    let rx = mx, ry = my, gx = mx, gy = my;                  // ring / glow (с лагом)
-    let shown = false;
+    const beats = [
+      'Привет. Я Рина — проведу тебя туда, где истории слушаются тебя.',
+      'Кинематографичные новеллы с ветвлением сюжета. Собирай коллекционные карточки персонажей, открывай достижения — и решай, куда повернёт история.',
+      'Идём — твоя история уже ждёт.'
+    ];
+    let bi = 0, typing = false, timer = null;
 
-    addEventListener('mousemove', (e) => {
-      mx = e.clientX; my = e.clientY;
-      dot.style.transform  = `translate(${mx}px, ${my}px)`;
-      if (!shown) { shown = true; document.querySelector('.cursor').style.opacity = 1; }
-    }, { passive: true });
+    const setNextLabel = () => { nextBtn.textContent = (bi >= beats.length - 1) ? 'Войти ›' : 'Продолжить ›'; };
+    const finishLine = () => { typing = false; textP.classList.add('done'); setNextLabel(); };
 
-    const lerp = (a, b, n) => a + (b - a) * n;
-    (function loop() {
-      rx = lerp(rx, mx, 0.20); ry = lerp(ry, my, 0.20);
-      gx = lerp(gx, mx, 0.10); gy = lerp(gy, my, 0.10);
-      ring.style.transform = `translate(${rx}px, ${ry}px)`;
-      glow.style.transform = `translate(${gx}px, ${gy}px)`;
-      requestAnimationFrame(loop);
-    })();
+    function typeBeat(i) {
+      const txt = beats[i];
+      textP.classList.remove('done');
+      clearInterval(timer);
+      if (reduced) { textEl.textContent = txt; finishLine(); return; }
+      typing = true; let n = 0; textEl.textContent = '';
+      timer = setInterval(() => {
+        textEl.textContent = txt.slice(0, ++n);
+        if (n >= txt.length) { clearInterval(timer); finishLine(); }
+      }, 22);
+    }
 
-    const hov = 'a, button, [data-cursor]';
-    addEventListener('mouseover', (e) => {
-      const t = e.target.closest(hov);
-      document.body.classList.toggle('cur-hover', !!t);
-      const lbl = t && t.getAttribute('data-cursor-label');
-      document.body.classList.toggle('cur-label', !!lbl);
-      if (lbl) label.textContent = lbl;
-    });
-    addEventListener('mouseout', (e) => {
-      if (!e.relatedTarget || !e.relatedTarget.closest(hov)) {
-        document.body.classList.remove('cur-hover', 'cur-label');
-      }
-    });
-    addEventListener('mousedown', () => document.body.classList.add('cur-down'));
-    addEventListener('mouseup',   () => document.body.classList.remove('cur-down'));
-    addEventListener('mouseleave', () => document.querySelector('.cursor').style.opacity = 0);
-    addEventListener('mouseenter', () => document.querySelector('.cursor').style.opacity = 1);
+    function advance() {
+      hint && hint.classList.add('gone');
+      if (typing) { clearInterval(timer); textEl.textContent = beats[bi]; finishLine(); return; }
+      if (bi < beats.length - 1) { bi++; typeBeat(bi); }
+      else enterSite();
+    }
+
+    let closed = false;
+    function enterSite() {
+      if (closed) return; closed = true;
+      clearInterval(timer);
+      intro.classList.add('hide');
+      document.body.classList.remove('intro-lock');
+      window.scrollTo(0, 0);
+      setTimeout(() => intro.remove(), 750);
+      removeEventListener('keydown', onKey);
+    }
+
+    nextBtn.addEventListener('click', advance);
+    skipBtn.addEventListener('click', enterSite);
+    vn.addEventListener('click', (e) => { if (!e.target.closest('button') && typing) advance(); });
+    const onKey = (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); advance(); }
+      else if (e.key === 'Escape') enterSite();
+    };
+    addEventListener('keydown', onKey);
+
+    typeBeat(0);
+  } else {
+    if (intro) intro.remove();
+    document.body.classList.remove('intro-lock');
   }
 
   /* ───────── НАВИГАЦИЯ ───────── */
@@ -98,17 +117,4 @@
   $$('[data-pay]').forEach(b => b.addEventListener('click', () => openModal(b.getAttribute('data-pay'), b)));
   $$('[data-close]', modal).forEach(el => el.addEventListener('click', closeModal));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
-
-  /* ───────── АВТО-ПОДХВАТ АРТОВ ─────────
-     Положи файл с именем из data-art-file (напр. img/art/hero.webp) —
-     он сам подставится фоном и заглушка скроется. Код менять не нужно. */
-  $$('.art-slot[data-art-file]').forEach(slot => {
-    const src = slot.getAttribute('data-art-file');
-    const probe = new Image();
-    probe.onload = () => {
-      slot.style.backgroundImage = `url("${src}")`;
-      slot.classList.add('has-art');
-    };
-    probe.src = src;
-  });
 })();

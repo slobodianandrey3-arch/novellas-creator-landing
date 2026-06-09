@@ -12,124 +12,135 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prata&family=Golos+Text:wght@400;500;600;700;800&display=swap&subset=cyrillic,latin" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=1">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
-<body>
-
-<!-- ░░░ КАСТОМНЫЙ КУРСОР (уголёк в темноте) ░░░ -->
-<div class="cursor" aria-hidden="true">
-  <div class="cursor__glow" id="cur-glow"></div>
-  <div class="cursor__ring" id="cur-ring"></div>
-  <div class="cursor__dot"  id="cur-dot"></div>
-</div>
+<body class="intro-lock">
 
 <!-- зерно/виньетка для кинематографичности -->
 <div class="grain" aria-hidden="true"></div>
 <div class="vignette" aria-hidden="true"></div>
 
+<!-- ░░░░░░░░░░ VN-ВХОД: Рина встречает (светлый экран) ░░░░░░░░░░ -->
+<div class="intro" id="intro">
+  <div class="intro__bg" aria-hidden="true"></div>
+  <div class="intro__dust" aria-hidden="true"></div>
+  <img class="intro__char" id="intro-char" src="img/char/rina.webp" alt="Рина — проводник по новеллам" draggable="false">
+  <div class="intro__top">
+    <div class="intro__brand">Novella<span>’</span>s&nbsp;Creator</div>
+    <p class="intro__kicker">Интерактивная новелла</p>
+  </div>
+
+  <div class="vn" id="vn">
+    <div class="vn__name">Рина</div>
+    <p class="vn__text"><span id="vn-text"></span><span class="vn__caret" id="vn-caret"></span></p>
+    <div class="vn__row">
+      <span class="vn__hint" id="vn-hint">нажми, чтобы пропустить печать</span>
+      <div class="vn__choices">
+        <button class="vn__btn" id="vn-skip">Перейти к&nbsp;сайту →</button>
+        <button class="vn__btn vn__btn--primary" id="vn-next">Продолжить ›</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ░░░ НАВИГАЦИЯ ░░░ -->
 <header class="nav" id="nav">
-  <a class="nav__brand" href="#top" data-cursor>
+  <a class="nav__brand" href="#top">
     <span class="nav__mark">N</span>
     <span class="nav__name">Novella<span class="nav__ap">’</span>s&nbsp;Creator</span>
   </a>
   <nav class="nav__links" aria-label="Разделы">
-    <a href="#about" data-cursor>Новеллы</a>
-    <a href="#features" data-cursor>Возможности</a>
-    <a href="#pricing" data-cursor>Цены</a>
+    <a href="#about">Новеллы</a>
+    <a href="#features">Возможности</a>
+    <a href="#pricing">Цены</a>
   </nav>
-  <a href="#pricing" class="btn btn--sm nav__cta" data-cursor>Оформить</a>
-  <button class="nav__burger" id="burger" aria-label="Меню" data-cursor>
-    <span></span><span></span>
-  </button>
+  <a href="#pricing" class="btn btn--sm nav__cta">Оформить</a>
+  <button class="nav__burger" id="burger" aria-label="Меню"><span></span><span></span></button>
 </header>
 
 <main id="top">
 
   <!-- ░░░ HERO ░░░ -->
   <section class="hero">
-    <!-- АРТ-СЛОТ: фон-локация, без персонажей → img/art/hero.webp -->
-    <div class="hero__art art-slot" data-art="hero · атмосфера / локация" data-art-file="img/art/hero.webp"></div>
-    <div class="hero__veil" aria-hidden="true"></div>
-
     <div class="hero__inner">
-      <p class="eyebrow reveal" data-reveal>Платформа интерактивных новелл</p>
-      <h1 class="hero__title reveal" data-reveal data-reveal-d="60">
-        Истории, где&nbsp;каждый<br><em>выбор&nbsp;—&nbsp;твой</em>
-      </h1>
-      <p class="hero__sub reveal" data-reveal data-reveal-d="140">
-        Кинематографичные новеллы с&nbsp;ветвлением сюжета. Собирай коллекционные карточки персонажей,
-        открывай достижения и&nbsp;решай, куда повернёт история.
-      </p>
-      <div class="hero__cta reveal" data-reveal data-reveal-d="220">
-        <a href="#pricing" class="btn btn--primary btn--lg" data-cursor data-cursor-label="Открыть">Выбрать подписку</a>
-        <a href="#about" class="btn btn--ghost btn--lg" data-cursor>Как это работает</a>
+      <div class="hero__text">
+        <p class="eyebrow reveal" data-reveal>Платформа интерактивных новелл</p>
+        <h1 class="hero__title reveal" data-reveal data-reveal-d="60">
+          Истории, где&nbsp;каждый<br><em>выбор&nbsp;—&nbsp;твой</em>
+        </h1>
+        <p class="hero__sub reveal" data-reveal data-reveal-d="140">
+          Погружайся, коллекционируй, решай. Каждое решение меняет сцены, героев и&nbsp;финал —
+          твоя история начинается здесь.
+        </p>
+        <div class="hero__cta reveal" data-reveal data-reveal-d="220">
+          <a href="#pricing" class="btn btn--primary btn--lg">Выбрать подписку</a>
+          <a href="#about" class="btn btn--ghost btn--lg">Как это работает</a>
+        </div>
+        <div class="hero__chips reveal" data-reveal data-reveal-d="300">
+          <span class="chip"><i class="dot dot--amber"></i>Ветвление сюжета</span>
+          <span class="chip"><i class="dot dot--rose"></i>Коллекционные карточки</span>
+          <span class="chip"><i class="dot dot--gem"></i>Достижения и&nbsp;награды</span>
+        </div>
       </div>
-      <div class="hero__chips reveal" data-reveal data-reveal-d="300">
-        <span class="chip"><i class="dot dot--amber"></i>Ветвление сюжета</span>
-        <span class="chip"><i class="dot dot--rose"></i>Коллекционные карточки</span>
-        <span class="chip"><i class="dot dot--gem"></i>Достижения и&nbsp;награды</span>
+
+      <!-- Рина-спутник провожает в мир -->
+      <div class="hero__guide">
+        <img class="hero__rina" src="img/char/rina.webp" alt="" draggable="false">
+        <div class="say say--hero reveal" data-reveal data-reveal-d="380">Идём, покажу, как тут всё устроено.</div>
       </div>
     </div>
-
-    <a href="#about" class="hero__scroll" data-cursor aria-label="Листать вниз">
-      <span class="hero__scroll-line"></span>
-    </a>
+    <a href="#about" class="hero__scroll" aria-label="Листать вниз"><span class="hero__scroll-line"></span></a>
   </section>
 
   <!-- ░░░ О ПРОДУКТЕ ░░░ -->
   <section class="section about" id="about">
-    <div class="about__grid">
-      <div class="about__text">
-        <p class="eyebrow reveal" data-reveal>Что это</p>
-        <h2 class="h2 reveal" data-reveal data-reveal-d="60">Новелла, которой ты&nbsp;управляешь</h2>
-        <p class="lead reveal" data-reveal data-reveal-d="120">
-          Это не&nbsp;книга и&nbsp;не&nbsp;фильм. Это интерактивная история, где твои решения меняют сцены,
-          отношения с&nbsp;героями и&nbsp;финал. Атмосферно, кинематографично, на&nbsp;твоём языке.
-        </p>
-        <ul class="ticks reveal" data-reveal data-reveal-d="180">
-          <li>Десятки развилок и&nbsp;несколько финалов</li>
-          <li>Живые персонажи со&nbsp;своими историями</li>
-          <li>Возвращайся и&nbsp;открывай новые ветки</li>
-        </ul>
-        <a href="#features" class="link-arrow reveal" data-reveal data-reveal-d="240" data-cursor>Смотреть возможности <span>→</span></a>
-      </div>
-      <!-- АРТ-СЛОТ: сцена/локация новеллы → img/art/scene.webp -->
-      <div class="about__art art-slot art-slot--tall reveal" data-reveal data-reveal-d="120"
-           data-art="сцена · локация новеллы" data-art-file="img/art/scene.webp">
-        <span class="art-slot__badge">нуар · драма · тайна</span>
+    <div class="about__inner">
+      <p class="eyebrow reveal" data-reveal>Что это</p>
+      <h2 class="h2 reveal" data-reveal data-reveal-d="60">Новелла, которой ты&nbsp;управляешь</h2>
+      <p class="lead reveal" data-reveal data-reveal-d="120">
+        Это не&nbsp;книга и&nbsp;не&nbsp;фильм. Это интерактивная история, где твои решения меняют сцены,
+        отношения с&nbsp;героями и&nbsp;финал. Атмосферно, кинематографично, на&nbsp;твоём языке.
+      </p>
+      <ul class="ticks reveal" data-reveal data-reveal-d="180">
+        <li>Десятки развилок и&nbsp;несколько финалов</li>
+        <li>Живые персонажи со&nbsp;своими историями</li>
+        <li>Возвращайся и&nbsp;открывай новые ветки</li>
+      </ul>
+
+      <div class="guide reveal" data-reveal data-reveal-d="120">
+        <span class="guide__ava"><img src="img/char/rina.webp" alt="Рина"></span>
+        <p class="guide__bubble">Здесь нет «правильного» пути. Есть только <b>твой</b>.</p>
       </div>
     </div>
   </section>
 
   <!-- ░░░ ВОЗМОЖНОСТИ (бенто) ░░░ -->
-  <section class="section features" id="features">
+  <section class="section section--band features" id="features">
     <header class="section__head">
       <p class="eyebrow reveal" data-reveal>Возможности</p>
       <h2 class="h2 reveal" data-reveal data-reveal-d="60">Больше, чем просто чтение</h2>
     </header>
 
     <div class="bento">
-
       <!-- Достижения — БОЛЬШАЯ плитка с настоящими медалями -->
-      <article class="tile tile--lg tile--ach reveal" data-reveal data-cursor>
+      <article class="tile tile--lg tile--ach reveal" data-reveal>
         <div class="tile__top">
           <h3 class="tile__title">Достижения</h3>
           <p class="tile__desc">Открывай награды за каждый шаг своего пути — от первой карточки до легендарной коллекции.</p>
         </div>
-        <div class="ach-cluster" id="ach-cluster" aria-hidden="true">
-          <img class="ach-medal" src="img/ach/leg.webp?v=1"    alt="" style="--i:0">
-          <img class="ach-medal" src="img/ach/vip.webp?v=1"    alt="" style="--i:1">
-          <img class="ach-medal" src="img/ach/cast.webp?v=1"   alt="" style="--i:2">
-          <img class="ach-medal" src="img/ach/rare.webp?v=1"   alt="" style="--i:3">
-          <img class="ach-medal" src="img/ach/alch.webp?v=1"   alt="" style="--i:4">
-          <img class="ach-medal" src="img/ach/streak.webp?v=1" alt="" style="--i:5">
-          <img class="ach-medal" src="img/ach/beta.webp?v=1"   alt="" style="--i:6">
+        <div class="ach-cluster" aria-hidden="true">
+          <img class="ach-medal" src="img/ach/leg.webp?v=2"    alt="" style="--i:0">
+          <img class="ach-medal" src="img/ach/vip.webp?v=2"    alt="" style="--i:1">
+          <img class="ach-medal" src="img/ach/cast.webp?v=2"   alt="" style="--i:2">
+          <img class="ach-medal" src="img/ach/rare.webp?v=2"   alt="" style="--i:3">
+          <img class="ach-medal" src="img/ach/alch.webp?v=2"   alt="" style="--i:4">
+          <img class="ach-medal" src="img/ach/streak.webp?v=2" alt="" style="--i:5">
+          <img class="ach-medal" src="img/ach/beta.webp?v=2"   alt="" style="--i:6">
         </div>
       </article>
 
       <!-- Коллекционные карточки -->
-      <article class="tile tile--cards reveal" data-reveal data-reveal-d="80" data-cursor>
+      <article class="tile tile--cards reveal" data-reveal data-reveal-d="80">
         <div class="cards-stack" aria-hidden="true">
           <span class="mini-card mc--c"></span>
           <span class="mini-card mc--r"></span>
@@ -146,92 +157,96 @@
         </div>
       </article>
 
-      <!-- Игровая экономика (валюты — готовые SVG) -->
-      <article class="tile tile--econ reveal" data-reveal data-reveal-d="160" data-cursor>
+      <!-- Игровая экономика -->
+      <article class="tile tile--econ reveal" data-reveal data-reveal-d="160">
         <div class="coins" aria-hidden="true">
-          <span class="coin coin--crystal">
-            <svg viewBox="0 0 24 24"><path d="M12 3 5 9l7 12 7-12-7-6Z"/></svg>
-          </span>
-          <span class="coin coin--energy">
-            <svg viewBox="0 0 24 24"><path d="M13 2.6 5.5 13.4H11l-1.4 8 8.9-11.4H12l1-7.4Z"/></svg>
-          </span>
-          <span class="coin coin--spark">
-            <svg viewBox="0 0 24 24"><path d="M12 3.4c2.4 3.3 4.7 4.9 4.7 8.6a4.7 4.7 0 1 1-9.4 0c0-1.7.7-2.8 1.7-3.8.2 1.5 1 2.2 1.9 2.4C10.6 8 10.9 5.7 12 3.4Z"/></svg>
-          </span>
+          <span class="coin coin--crystal"><svg viewBox="0 0 24 24"><path d="M12 3 5 9l7 12 7-12-7-6Z"/></svg></span>
+          <span class="coin coin--energy"><svg viewBox="0 0 24 24"><path d="M13 2.6 5.5 13.4H11l-1.4 8 8.9-11.4H12l1-7.4Z"/></svg></span>
+          <span class="coin coin--spark"><svg viewBox="0 0 24 24"><path d="M12 3.4c2.4 3.3 4.7 4.9 4.7 8.6a4.7 4.7 0 1 1-9.4 0c0-1.7.7-2.8 1.7-3.8.2 1.5 1 2.2 1.9 2.4C10.6 8 10.9 5.7 12 3.4Z"/></svg></span>
         </div>
-        <h3 class="tile__title">Игровая экономика</h3>
-        <p class="tile__desc">Кристаллы, энергия и&nbsp;искры — открывай сцены, крути награды и&nbsp;управляй прогрессом.</p>
+        <h3 class="tile__title">Награды и&nbsp;бонусы</h3>
+        <p class="tile__desc">Зарабатывай кристаллы, энергию и&nbsp;искры за&nbsp;каждый шаг&nbsp;— и&nbsp;открывай больше.</p>
       </article>
 
-      <!-- Колесо фортуны -->
-      <article class="tile tile--wheel reveal" data-reveal data-reveal-d="80" data-cursor>
-        <div class="wheel-art" aria-hidden="true"><span class="wheel-art__hub"></span></div>
-        <h3 class="tile__title">Колесо фортуны</h3>
-        <p class="tile__desc">Испытай удачу и&nbsp;получай редкие карточки и&nbsp;бонусы каждый день.</p>
-      </article>
-
-      <!-- Уровни и VIP -->
-      <article class="tile tile--vip reveal" data-reveal data-reveal-d="160" data-cursor>
+      <!-- Уровни и VIP — широкая нижняя плитка -->
+      <article class="tile tile--wide tile--vip reveal" data-reveal data-reveal-d="80">
+        <div class="vip__body">
+          <h3 class="tile__title">Уровни, ранги и&nbsp;VIP</h3>
+          <p class="tile__desc">Расти, открывай новые ранги и&nbsp;привилегии. VIP&nbsp;даёт больше возможностей и&nbsp;бонусов.</p>
+        </div>
         <div class="ranks" aria-hidden="true">
           <span class="rank-bar"><i style="--w:100%"></i></span>
           <span class="rank-bar"><i style="--w:72%"></i></span>
           <span class="rank-bar"><i style="--w:46%"></i></span>
         </div>
-        <h3 class="tile__title">Уровни, ранги и&nbsp;VIP</h3>
-        <p class="tile__desc">Расти, открывай новые ранги и&nbsp;привилегии. VIP даёт больше возможностей.</p>
       </article>
+    </div>
 
+    <div class="guide reveal" data-reveal data-reveal-d="60">
+      <span class="guide__ava"><img src="img/char/rina.webp" alt="Рина"></span>
+      <p class="guide__bubble">Карточки, награды и&nbsp;ранги&nbsp;— за&nbsp;каждый твой шаг в&nbsp;истории.</p>
     </div>
   </section>
 
   <!-- ░░░ ЦЕНЫ ░░░ -->
   <section class="section pricing" id="pricing">
-    <header class="section__head">
+    <header class="section__head section__head--center">
       <p class="eyebrow reveal" data-reveal>Подписка</p>
       <h2 class="h2 reveal" data-reveal data-reveal-d="60">Выбери свой доступ</h2>
-      <p class="section__sub reveal" data-reveal data-reveal-d="120">Полный доступ к&nbsp;новелле, карточкам и&nbsp;достижениям. Отмена в&nbsp;любой момент.</p>
+      <p class="section__sub reveal" data-reveal data-reveal-d="120">Один доступ открывает <b>все новеллы платформы</b>, карточки и&nbsp;достижения.</p>
     </header>
 
     <div class="plans">
-      <article class="plan reveal" data-reveal data-cursor>
+      <article class="plan reveal" data-reveal>
         <h3 class="plan__name">Неделя</h3>
         <p class="plan__price"><span class="plan__num">199</span><span class="plan__cur">₽</span></p>
         <p class="plan__per">7 дней доступа</p>
         <ul class="plan__list">
-          <li>Полный доступ к&nbsp;новелле</li>
+          <li>Доступ ко&nbsp;всем новеллам платформы</li>
+          <li>Десятки развилок и&nbsp;финалов</li>
           <li>Карточки и&nbsp;достижения</li>
-          <li>Ежедневные награды</li>
         </ul>
-        <button class="btn btn--ghost plan__btn" data-pay="Неделя · 199 ₽" data-cursor>Оплатить</button>
+        <button class="btn btn--ghost plan__btn" data-pay="Неделя · 199 ₽">Оплатить</button>
       </article>
 
-      <article class="plan plan--featured reveal" data-reveal data-reveal-d="100" data-cursor>
+      <article class="plan plan--featured reveal" data-reveal data-reveal-d="100">
         <span class="plan__flag">Популярный</span>
         <h3 class="plan__name">Месяц</h3>
         <p class="plan__price"><span class="plan__num">499</span><span class="plan__cur">₽</span></p>
         <p class="plan__per">30 дней · ≈ 125&nbsp;₽ в&nbsp;неделю</p>
         <ul class="plan__list">
           <li>Всё из&nbsp;недельной подписки</li>
-          <li>Больше энергии и&nbsp;бонусов</li>
           <li>Ранний доступ к&nbsp;новинкам</li>
+          <li>Больше наград за&nbsp;каждый шаг</li>
         </ul>
-        <button class="btn btn--primary plan__btn" data-pay="Месяц · 499 ₽" data-cursor data-cursor-label="Оформить">Оплатить</button>
+        <button class="btn btn--primary plan__btn" data-pay="Месяц · 499 ₽">Оплатить</button>
       </article>
 
-      <article class="plan reveal" data-reveal data-reveal-d="200" data-cursor>
+      <article class="plan reveal" data-reveal data-reveal-d="200">
         <span class="plan__flag plan__flag--best">Выгодно</span>
         <h3 class="plan__name">3 месяца</h3>
         <p class="plan__price"><span class="plan__num">999</span><span class="plan__cur">₽</span></p>
         <p class="plan__per">90 дней · ≈ 83&nbsp;₽ в&nbsp;неделю</p>
+        <span class="plan__save">выгода −34%</span>
         <ul class="plan__list">
           <li>Всё из&nbsp;месячной подписки</li>
-          <li>Максимальная выгода</li>
-          <li>VIP-привилегии</li>
+          <li>Максимальная выгода&nbsp;— −34%</li>
+          <li>VIP и&nbsp;приоритетная поддержка</li>
         </ul>
-        <button class="btn btn--ghost plan__btn" data-pay="3 месяца · 999 ₽" data-cursor>Оплатить</button>
+        <button class="btn btn--ghost plan__btn" data-pay="3 месяца · 999 ₽">Оплатить</button>
       </article>
     </div>
 
+    <div class="guide guide--center reveal" data-reveal>
+      <span class="guide__ava"><img src="img/char/rina.webp" alt="Рина"></span>
+      <p class="guide__bubble">Выбирай, что по&nbsp;тебе&nbsp;— и&nbsp;начнём твою историю.</p>
+    </div>
+
+    <div class="assure reveal" data-reveal>
+      <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Отмена в&nbsp;любой момент</span>
+      <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Без скрытых списаний</span>
+      <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Поддержка на&nbsp;связи</span>
+    </div>
     <p class="pay-note reveal" data-reveal>
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="13" rx="2.4"/><path d="M3 10h18"/></svg>
       Оплата картой или по&nbsp;СБП · Защищённое соединение
@@ -239,27 +254,35 @@
   </section>
 
   <!-- ░░░ FAQ ░░░ -->
-  <section class="section faq" id="faq">
+  <section class="section section--band faq" id="faq">
     <header class="section__head">
       <p class="eyebrow reveal" data-reveal>Вопросы</p>
       <h2 class="h2 reveal" data-reveal data-reveal-d="60">Коротко о&nbsp;главном</h2>
     </header>
     <div class="acc">
-      <div class="acc__item reveal" data-reveal data-cursor>
+      <div class="acc__item reveal" data-reveal>
         <button class="acc__q" aria-expanded="false">Что входит в&nbsp;подписку?<i class="acc__ic"></i></button>
-        <div class="acc__a"><p>Полный доступ к&nbsp;новелле и&nbsp;всем её&nbsp;главам, коллекционные карточки, достижения, ежедневные награды и&nbsp;колесо фортуны.</p></div>
+        <div class="acc__a"><p>Полный доступ ко&nbsp;всем новеллам платформы без доплат, коллекционные карточки, достижения и&nbsp;ежедневные награды.</p></div>
       </div>
-      <div class="acc__item reveal" data-reveal data-reveal-d="60" data-cursor>
+      <div class="acc__item reveal" data-reveal data-reveal-d="60">
         <button class="acc__q" aria-expanded="false">Как оплатить?<i class="acc__ic"></i></button>
         <div class="acc__a"><p>Оплата банковской картой или по&nbsp;СБП. Приём платежей подключаем — совсем скоро оформление будет доступно прямо на&nbsp;этой странице.</p></div>
       </div>
-      <div class="acc__item reveal" data-reveal data-reveal-d="120" data-cursor>
+      <div class="acc__item reveal" data-reveal data-reveal-d="120">
         <button class="acc__q" aria-expanded="false">Можно отменить?<i class="acc__ic"></i></button>
         <div class="acc__a"><p>Да. Подписку можно отменить в&nbsp;любой момент — доступ сохранится до&nbsp;конца оплаченного периода.</p></div>
       </div>
-      <div class="acc__item reveal" data-reveal data-reveal-d="180" data-cursor>
+      <div class="acc__item reveal" data-reveal data-reveal-d="180">
         <button class="acc__q" aria-expanded="false">На&nbsp;каких устройствах доступно?<i class="acc__ic"></i></button>
         <div class="acc__a"><p>На&nbsp;смартфоне и&nbsp;компьютере — через браузер и&nbsp;Telegram. Прогресс синхронизируется автоматически.</p></div>
+      </div>
+      <div class="acc__item reveal" data-reveal data-reveal-d="200">
+        <button class="acc__q" aria-expanded="false">Сколько историй доступно?<i class="acc__ic"></i></button>
+        <div class="acc__a"><p>Сейчас доступна флагманская новелла, и&nbsp;библиотека регулярно пополняется&nbsp;— новые истории открываются по&nbsp;той&nbsp;же подписке без доплат.</p></div>
+      </div>
+      <div class="acc__item reveal" data-reveal data-reveal-d="220">
+        <button class="acc__q" aria-expanded="false">Мой выбор правда влияет на&nbsp;сюжет?<i class="acc__ic"></i></button>
+        <div class="acc__a"><p>Да. В&nbsp;каждой истории десятки развилок и&nbsp;несколько финалов&nbsp;— твои решения меняют сцены, отношения с&nbsp;героями и&nbsp;концовку.</p></div>
       </div>
     </div>
   </section>
@@ -268,8 +291,8 @@
   <section class="section cta-band">
     <div class="cta-band__inner reveal" data-reveal>
       <h2 class="h2">Готов начать свою&nbsp;историю?</h2>
-      <p class="section__sub">Оформи подписку и&nbsp;открой первую главу уже&nbsp;сегодня.</p>
-      <a href="#pricing" class="btn btn--primary btn--lg" data-cursor data-cursor-label="К ценам">Выбрать подписку</a>
+      <p class="section__sub">Оформи подписку&nbsp;— и&nbsp;доступ ко&nbsp;всем новеллам откроется сразу.</p>
+      <a href="#pricing" class="btn btn--primary btn--lg">Выбрать подписку</a>
     </div>
   </section>
 
@@ -285,16 +308,16 @@
     </div>
     <nav class="footer__col" aria-label="Навигация">
       <p class="footer__h">Разделы</p>
-      <a href="#about" data-cursor>Новеллы</a>
-      <a href="#features" data-cursor>Возможности</a>
-      <a href="#pricing" data-cursor>Цены</a>
-      <a href="#faq" data-cursor>Вопросы</a>
+      <a href="#about">Новеллы</a>
+      <a href="#features">Возможности</a>
+      <a href="#pricing">Цены</a>
+      <a href="#faq">Вопросы</a>
     </nav>
     <nav class="footer__col" aria-label="Документы">
       <p class="footer__h">Документы</p>
-      <a href="#" data-cursor>Публичная оферта</a>
-      <a href="#" data-cursor>Политика конфиденциальности</a>
-      <a href="#" data-cursor>Контакты</a>
+      <a href="#">Публичная оферта</a>
+      <a href="#">Политика конфиденциальности</a>
+      <a href="#">Контакты</a>
     </nav>
   </div>
   <div class="footer__bar">
@@ -313,10 +336,10 @@
     <p class="modal__plan" id="pay-plan"></p>
     <h3 class="modal__title" id="pay-title">Почти готово</h3>
     <p class="modal__text">Мы заканчиваем интеграцию платёжной системы. Совсем скоро подписку можно будет оформить прямо здесь&nbsp;— картой или по&nbsp;СБП.</p>
-    <button class="btn btn--primary modal__ok" data-close data-cursor>Понятно</button>
+    <button class="btn btn--primary modal__ok" data-close>Понятно</button>
   </div>
 </div>
 
-<script src="js/main.js?v=1"></script>
+<script src="js/main.js?v=4"></script>
 </body>
 </html>
